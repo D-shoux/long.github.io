@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>团员详情 | 龍｜小科</title>
+<meta name="keywords" content="三国谋定天下,龍团,团员详情">
+<meta name="description" content="龍团团员个人详细档案">
+<style>
+/*全局变量 统一黑金古风配色，和首页完全一致 */
+:root{
+    --dragon-red:#9e1010;
+    --dragon-gold:#e6bc5c;
+    --dark-bg:#0c0c0e;
+    --card-bg:#17171b;
+    --text-main:#eeeeee;
+    --text-sub:#b8b8c2;
+    --border-color:#302e2b;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft YaHei",SimSun,STSong,serif;
+}
+body{
+    background-color:var(--dark-bg);
+    color:var(--text-main);
+    background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z' fill='none' stroke='%23222' stroke-width='0.5'/%3E%3C/svg%3E");
+    line-height:1.8;
+}
+a{
+    text-decoration:none;
+    color:var(--dragon-gold);
+    transition:0.3s all ease;
+}
+a:hover{
+    color:var(--dragon-red);
+}
+ul{list-style:none;}
+.container{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 20px;
+}
+header{
+    background:rgba(12,12,14,0.95);
+    border-bottom:1px solid var(--border-color);
+    padding:20px 0;
+}
+.header-wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-size:24px;
+    color:var(--dragon-gold);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.logo::before{
+    content:"🐉";
+    font-size:28px;
+}
+.back-btn{
+    padding:8px 18px;
+    border:1px solid var(--dragon-gold);
+    border-radius:4px;
+}
+.back-btn:hover{
+    background:var(--dragon-gold);
+    color:var(--dark-bg);
+}
+/*个人详情主体卡片*/
+.person-section{
+    padding:60px 0;
+}
+.person-card{
+    background:var(--card-bg);
+    border:1px solid var(--border-color);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+.person-banner{
+    height:240px;
+    background:linear-gradient(140deg,#300808,#221a08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+    position:relative;
+}
+.person-banner::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:60px;
+    background:linear-gradient(transparent,var(--card-bg));
+}
+.person-content{
+    padding:35px;
+}
+.person-name{
+    font-size:32px;
+    color:var(--dragon-gold);
+    margin-bottom:15px;
+}
+.tag-box{
+    margin-bottom:25px;
+}
+.tag{
+    display:inline-block;
+    padding:5px 12px;
+    background:#25252f;
+    border:1px solid var(--border-color);
+    border-radius:20px;
+    font-size:13px;
+    color:var(--text-sub);
+    margin-right:8px;
+    margin-bottom:8px;
+}
+.info-block{
+    margin-bottom:22px;
+}
+.info-block h4{
+    color:var(--dragon-gold);
+    font-size:18px;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+.info-block p{
+    color:var(--text-sub);
+    font-size:16px;
+    line-height:2;
+}
+.ability-list li{
+    color:var(--text-sub);
+    padding:6px 0;
+    border-bottom:1px dashed #282832;
+}
+.ability-list li:last-child{
+    border:none;
+}
+footer{
+    background:#050507;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid var(--border-color);
+    color:#777;
+    font-size:14px;
+}
+/*移动端适配*/
+@media(max-width:768px){
+    .person-name{
+        font-size:24px;
+    }
+    .person-banner{
+        height:180px;
+        font-size:60px;
+    }
+    .person-content{
+        padding:22px;
+    }
+}
+</style>
+</head>
+<body>
+<!--顶部导航 返回首页-->
+<header>
+    <div class="container header-wrap">
+        <div class="logo">三国：谋定天下 - 龍团</div>
+    </div>
+</header>
+
+<section class="person-section container">
+    <div class="person-card">
+        <!--顶部大图区域-->
+        <div class="person-banner">👤</div>
+        <!--详细内容区域（修改这里的文字即可）-->
+        <div class="person-content">
+            <h1 class="person-name">龍｜小科</h1>
+
+            <!--标签区域 高战/团长/开荒等标签-->
+            <div class="tag-box">
+            </div>
+
+            <!--口头禅-->
+            <div class="info-block">
+                <h4>口头禅</h4>
+                <p>那很轻松了</p>
+            </div>
+
+            <!--个人简介-->
+            <div class="info-block">
+                <h4>个人介绍</h4>
+                <p>人送外号科总，天天不是喝酒就是喝酒的路上。</p>
+            </div>
+
+            <!--擅长阵容/游戏心得（可自由增减）-->
+            <div class="info-block">
+                <h4>擅长阵容 & 游戏心得</h4>
+                <ul class="ability-list">
+                    <li>各类满红氪金爆发阵容，输出拉满</li>
+                    <li>同盟管理、赛季规划、资源分配统筹</li>
+                    <li>团战前排攻坚主力，大型战役指挥</li>
+                    <li>氪金配将思路分享，教兄弟们快速成型主力</li>
+                </ul>
+            </div>
+
+            <!--联系方式/交流区 可选删除-->
+            <div class="info-block">
+                <h4>交流方式</h4>
+                <p>团内群直接@我，随时交流配将、氪金思路与同盟事务</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--页脚-->
+<footer>
+    <p>🐉 三国：谋定天下 · 龍团 团员专属档案</p>
+    <p>©2026 龍团 仅游戏交流使用</p>
+</footer>
+</body>
+</html>

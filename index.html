@@ -7,15 +7,15 @@
 <meta name="keywords" content="三国谋定天下,龍团,团员介绍">
 <meta name="description" content="《三国：谋定天下》龍团专属网站">
 <style>
-/*全局变量 龙团黑金古风配色*/
+/*全局变量 高对比黑金配色（强化文字亮度）*/
 :root{
-    --dragon-red:#9e1010;
-    --dragon-gold:#e6bc5c;
-    --dark-bg:#0c0c0e;
-    --card-bg:#17171b;
-    --text-main:#eeeeee;
-    --text-sub:#b8b8c2;
-    --border-color:#302e2b;
+    --dragon-red:#c41616;
+    --dragon-gold:#ffd070; /*更亮金色，对比度拉满 */
+    --dark-bg:#060608;
+    --card-bg:#0f0f13; /*卡片加深 */
+    --text-main:#ffffff; /*纯白正文 */
+    --text-sub:#e2e2eb; /*浅灰副文字，不再发暗 */
+    --border-color:#44403c;
 }
 *{
     margin:0;
@@ -25,13 +25,20 @@
 }
 body{
     background-color:var(--dark-bg);
-    color:var(--text-main);
-    background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z' fill='none' stroke='%23222' stroke-width='0.5'/%3E%3C/svg%3E");
+    /* 加深遮罩，保证文字不被背景图盖住 */
+    background-image:
+        linear-gradient(rgba(10,10,14,0.92),rgba(10,10,14,0.92)),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z' fill='none' stroke='%231a1a22' stroke-width='0.5'/%3E%3C/svg%3E"),
+        url("images/longbg.jpg");
+    background-size: cover, 120px 120px, cover;
+    background-position: center top, center top, center top;
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-attachment: fixed, fixed, fixed;
     line-height:1.8;
 }
 a{
     text-decoration:none;
-    color:var(--dragon-gold);
+    color:inherit;
     transition:0.3s all ease;
 }
 a:hover{
@@ -52,7 +59,7 @@ ul{list-style:none;}
     color:var(--dragon-gold);
     margin-bottom:10px;
     letter-spacing:3px;
-    text-shadow:0 0 10px rgba(230,188,92,0.25);
+    text-shadow:0 0 14px rgba(255,208,112,0.4); /*发光强化对比 */
 }
 .sub-desc{
     text-align:center;
@@ -60,10 +67,9 @@ ul{list-style:none;}
     font-size:16px;
     margin-bottom:50px;
 }
-
 /*导航栏 固定顶部*/
 header{
-    background:rgba(12,12,14,0.95);
+    background:rgba(6,6,10,0.97);
     border-bottom:1px solid var(--border-color);
     position:sticky;
     top:0;
@@ -110,20 +116,20 @@ header{
 .nav-list a:hover::after{
     width:100%;
 }
-
-/*首屏横幅*/
+/*首屏横幅 透明，复用全局背景*/
 .banner{
     height:520px;
     display:flex;
     align-items:center;
     justify-content:center;
     text-align:center;
-    background:linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.82)),url("https://picsum.photos/id/1036/1920/1080") center/cover no-repeat;
+    background: transparent;
 }
 .banner h1{
     font-size:52px;
     color:var(--dragon-gold);
     margin-bottom:20px;
+    text-shadow:0 0 16px rgba(255,208,112,0.35);
 }
 .banner p{
     font-size:19px;
@@ -144,7 +150,6 @@ header{
     color:var(--dragon-gold);
     border-color:var(--dragon-gold);
 }
-
 /*公会简介卡片*/
 .guild-intro{
     background:var(--card-bg);
@@ -154,7 +159,7 @@ header{
     margin-top:-90px;
     position:relative;
     z-index:10;
-    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+    box-shadow:0 8px 30px rgba(0,0,0,0.5);
 }
 .guild-intro h3{
     color:var(--dragon-gold);
@@ -165,7 +170,6 @@ header{
     color:var(--text-sub);
     font-size:16px;
 }
-
 /*搜索框样式*/
 .search-box{
     max-width:700px;
@@ -175,7 +179,7 @@ header{
 .search-input{
     width:100%;
     padding:14px 20px;
-    background:#1f1f26;
+    background:#0a0a0f;
     border:1px solid var(--border-color);
     border-radius:8px;
     font-size:16px;
@@ -185,19 +189,18 @@ header{
 }
 .search-input:focus{
     border-color:var(--dragon-gold);
-    box-shadow:0 0 8px rgba(230,188,92,0.2);
+    box-shadow:0 0 8px rgba(255,208,112,0.25);
 }
 .search-input::placeholder{
-    color:#888;
+    color:#aaa;
 }
 .no-tip{
     text-align:center;
     font-size:18px;
-    color:#888;
+    color:#ddd;
     padding:60px 0;
     display:none;
 }
-
 /*团员卡片布局*/
 .member-grid{
     display:grid;
@@ -205,24 +208,27 @@ header{
     gap:30px;
 }
 .member-card{
+    display:block;
     background:var(--card-bg);
     border:1px solid var(--border-color);
     border-radius:12px;
     overflow:hidden;
     transition:0.35s;
+    cursor:pointer;
 }
 .member-card:hover{
     transform:translateY(-8px);
     border-color:var(--dragon-gold);
-    box-shadow:0 10px 28px rgba(158,16,16,0.18);
+    box-shadow:0 10px 28px rgba(196,22,22,0.22);
 }
 .member-head{
     height:180px;
-    background:#202026;
+    background:#0a0a0f;
     display:flex;
     align-items:center;
     justify-content:center;
     font-size:60px;
+    color:#cccccc;
 }
 .member-info{
     padding:24px;
@@ -241,7 +247,7 @@ header{
 .tag{
     display:inline-block;
     padding:4px 10px;
-    background:#2a2a32;
+    background:#1c1c26;
     color:var(--text-sub);
     font-size:12px;
     border-radius:3px;
@@ -253,10 +259,18 @@ header{
     font-size:15px;
     margin-bottom:12px;
 }
+.exp-text{
+    color:var(--text-main);
+}
 .exp-text strong{
     color:var(--dragon-gold);
 }
-
+/*文字悬浮提示*/
+.member-name:hover,
+.member-desc:hover{
+    text-decoration:underline;
+    color:var(--dragon-gold);
+}
 /*实战经验板块*/
 .exp-block{
     background:var(--card-bg);
@@ -273,24 +287,22 @@ header{
 .exp-block li{
     color:var(--text-sub);
     padding:7px 0;
-    border-bottom:1px dashed #2d2d36;
+    border-bottom:1px dashed #22222c;
 }
 .exp-block li:last-child{
     border-bottom:none;
 }
-
 /*页脚*/
 footer{
-    background:#050507;
+    background:#030305;
     padding:50px 20px;
     text-align:center;
     border-top:1px solid var(--border-color);
-    color:#777;
+    color:#bbbbbb;
 }
 footer p{
     margin:8px 0;
 }
-
 /*移动端适配*/
 @media(max-width:768px){
     .nav-wrap{
@@ -340,7 +352,6 @@ footer p{
         </ul>
     </div>
 </header>
-
 <!--首页横幅-->
 <section class="banner" id="home">
     <div class="container">
@@ -349,7 +360,6 @@ footer p{
         <a href="#member" class="btn-gold">浏览核心团员档案</a>
     </div>
 </section>
-
 <!--公会简介-->
 <section class="container" id="guild">
     <div class="guild-intro">
@@ -357,23 +367,19 @@ footer p{
         <p>龍团创立于S1开局赛季，长期稳定活跃，主打友好互助、资源共享、全员交流配将。团内汇聚大量高战、配将大神、战报分析师，定期内部交流克制思路、新赛季开荒方案、武将韬略搭配。无内卷氛围，新人老玩家一视同仁。</p>
     </div>
 </section>
-
 <!--核心团员介绍板块-->
 <section class="section container" id="member">
     <h2 class="main-title">龍团核心团员档案</h2>
-    <p class="sub-desc">每位团员擅长阵容、游戏理解、独家实战经验一览，下方搜索快速查找团员</p>
-
+    <p class="sub-desc">每位团员擅长阵容、游戏理解、独家实战经验一览，下方搜索快速查找团员｜点击卡片跳转独立个人页面</p>
     <!--搜索框模块-->
     <div class="search-box">
         <input class="search-input" id="searchInput" type="text" placeholder="输入团员ID/擅长标签，如蜀骑、开荒、零氪、弓兵...">
     </div>
     <!--无匹配提示-->
     <div class="no-tip" id="noTip">未找到匹配的团员，请更换关键词重新搜索</div>
-
     <div class="member-grid" id="memberWrap">
-        <!--原有6位-->
-        <!--团员1 团长-->
-        <div class="member-card" data-keywords="龍｜贝贝  团长">
+        <!--团员1 龍｜贝贝-->
+        <div class="member-card" data-href="beibei.html" data-keywords="龍｜贝贝  团长">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜贝贝（团长）</h3>
@@ -383,8 +389,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>一字氪，以氪破万法。</p>
             </div>
         </div>
-        <!--团员2 高战-->
-        <div class="member-card" data-keywords="龍｜宝宝 高战 ">
+        <!--团员2 龍｜宝宝-->
+        <div class="member-card" data-href="baobao.html" data-keywords="龍｜宝宝 高战 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜宝宝</h3>
@@ -394,8 +400,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>龍团元老，每天除了三谋其他都活跃。</p>
             </div>
         </div>
-        <!--团员3 高战-->
-        <div class="member-card" data-keywords="龍｜三七 高战 ">
+        <!--团员3 龍｜三七-->
+        <div class="member-card" data-href="sanqi.html" data-keywords="龍｜三七 高战 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜三七</h3>
@@ -405,8 +411,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>天天喊着玩不了，转头偷偷去三角洲跑刀。</p>
             </div>
         </div>
-        <!--团员4 高战-->
-        <div class="member-card" data-keywords="龍｜伯言 高战 ">
+        <!--团员4 龍｜伯言-->
+        <div class="member-card" data-href="boyan.html" data-keywords="龍｜伯言 高战 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜伯言</h3>
@@ -416,19 +422,19 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>社恐一枚，零氪党（每天零点开始氪）。</p>
             </div>
         </div>
-        <!--团员5 新人指导员-->
-        <div class="member-card" data-keywords="龍｜三谋阿雨 新人导师 开荒高手 外交管理">
+        <!--团员5 龍｜三谋阿雨-->
+        <div class="member-card" data-href="ayu.html" data-keywords="龍｜三谋阿雨 新人导师 开荒高手 外交管理">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜三谋阿雨</h3>
                 <div class="tag-group">
                 </div>
                 <p class="member-desc">口头禅：疯狂星期四兄弟们V50</p>
-                <p class="exp-text"><strong>个人介绍：</strong>究极开荒专家，配将鬼才，世界杯一人开五个号荒，全部稳定职业前十。</p>
+                <p class="exp-text"><strong>个人介绍：</strong>究极开荒专家，世界杯一人开五个号荒，全部稳定职业前十。</p>
             </div>
         </div>
-        <!--团员6 肝帝-->
-        <div class="member-card" data-keywords="龍｜图图 肝帝">
+        <!--团员6 龍｜图图-->
+        <div class="member-card" data-href="tutu.html" data-keywords="龍｜图图 肝帝">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜图图</h3>
@@ -438,8 +444,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>肝帝，控号大师，曾经一人控五号隐身报仇。</p>
             </div>
         </div>
-        <!--团员7 气氛大师-->
-        <div class="member-card" data-keywords="龍｜断中流 气氛大师">
+        <!--团员7 龍｜断中流-->
+        <div class="member-card" data-href="duanzhongliu.html" data-keywords="龍｜断中流 气氛大师">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜断中流</h3>
@@ -449,8 +455,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>气氛大师，曾经以一己之力让四大顶尖战力同盟解散。</p>
             </div>
         </div>
-        <!--团员8 高战-->
-        <div class="member-card" data-keywords="龍｜文武 高战">
+        <!--团员8 龍｜文武-->
+        <div class="member-card" data-href="wenwu.html" data-keywords="龍｜文武 高战">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜文武</h3>
@@ -460,8 +466,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>名副其实的“摆子”，每天劝兄弟们别氪转头偷偷氪卷兄弟。</p>
             </div>
         </div>
-        <!--团员9 -->
-        <div class="member-card" data-keywords="龍｜小科 ">
+        <!--团员9 龍｜小科-->
+        <div class="member-card" data-href="xiaoke.html" data-keywords="龍｜小科 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜小科</h3>
@@ -471,8 +477,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>人送外号科总，天天不是喝酒就是喝酒的路上。</p>
             </div>
         </div>
-        <!--团员10 -->
-        <div class="member-card" data-keywords="龍｜幕之名 ">
+        <!--团员10 龍｜幕之名-->
+        <div class="member-card" data-href="muzhiming.html" data-keywords="龍｜幕之名 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜幕之名</h3>
@@ -482,8 +488,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>夜猫子一枚。</p>
             </div>
         </div>
-        <!--团员11 -->
-        <div class="member-card" data-keywords="龍｜我知道 ">
+        <!--团员11 龍｜我知道-->
+        <div class="member-card" data-href="wozhidao.html" data-keywords="龍｜我知道 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜我知道</h3>
@@ -493,8 +499,8 @@ footer p{
                 <p class="exp-text"><strong>个人经验：</strong>游戏很活跃，但是几乎不说话</p>
             </div>
         </div>
-        <!--团员12 高战-->
-        <div class="member-card" data-keywords="龍｜江东 高战">
+        <!--团员12 龍｜江东-->
+        <div class="member-card" data-href="jiangdong.html" data-keywords="龍｜江东 高战">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜江东</h3>
@@ -504,8 +510,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>前诛星指挥，大战场局势观察王者</p>
             </div>
         </div>
-        <!--团员13-->
-        <div class="member-card" data-keywords="龍｜大飞机 ">
+        <!--团员13 龍｜大飞机-->
+        <div class="member-card" data-href="dafeiji.html" data-keywords="龍｜大飞机 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜大飞机</h3>
@@ -515,8 +521,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员14-->
-        <div class="member-card" data-keywords="龍｜永玄 ">
+        <!--团员14 龍｜永玄-->
+        <div class="member-card" data-href="yongxuan.html" data-keywords="龍｜永玄 ">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜永玄</h3>
@@ -526,8 +532,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员15-->
-        <div class="member-card" data-keywords="龍｜姚姚">
+        <!--团员15 龍｜姚姚-->
+        <div class="member-card" data-href="yaoyao.html" data-keywords="龍｜姚姚">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜姚姚</h3>
@@ -537,8 +543,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员16 高战-->
-        <div class="member-card" data-keywords="龍｜望舒 高战">
+        <!--团员16 龍｜望舒-->
+        <div class="member-card" data-href="wangshu.html" data-keywords="龍｜望舒 高战">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜望舒</h3>
@@ -548,8 +554,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员17 高战-->
-        <div class="member-card" data-keywords="龍｜石头 高战">
+        <!--团员17 龍｜石头-->
+        <div class="member-card" data-href="shitou.html" data-keywords="龍｜石头 高战">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜石头</h3>
@@ -559,8 +565,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员18-->
-        <div class="member-card" data-keywords="龍｜君千墨">
+        <!--团员18 龍｜君千墨-->
+        <div class="member-card" data-href="junqianmo.html" data-keywords="龍｜君千墨">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜君千墨</h3>
@@ -570,8 +576,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员19-->
-        <div class="member-card" data-keywords="龍｜乱世">
+        <!--团员19 龍｜乱世-->
+        <div class="member-card" data-href="luanshi.html" data-keywords="龍｜乱世">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜乱世</h3>
@@ -581,8 +587,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员20-->
-        <div class="member-card" data-keywords="龍｜大海边">
+        <!--团员20 龍｜大海边-->
+        <div class="member-card" data-href="dahaibian.html" data-keywords="龍｜大海边">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜大海边</h3>
@@ -592,19 +598,19 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员21-->
-        <div class="member-card" data-keywords="龍｜超级白">
+        <!--团员21 龍｜超级白-->
+        <div class="member-card" data-href="chaojibai.html" data-keywords="龍｜超级白">
             <div class="member-head"></div>
             <div class="member-info">
-                <h3 class="member-name">龍｜超级白</h3>
+                <h3 class="member-name">龍｜超级</h3>
                 <div class="tag-group">
                 </div>
                 <p class="member-desc">口头禅：</p>
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员22-->
-        <div class="member-card" data-keywords="龍｜炮灰">
+        <!--团员22 龍｜炮灰-->
+        <div class="member-card" data-href="paohui.html" data-keywords="龍｜炮灰">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜炮灰</h3>
@@ -614,8 +620,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员23-->
-        <div class="member-card" data-keywords="龍｜秦绝王">
+        <!--团员23 龍｜秦绝王-->
+        <div class="member-card" data-href="qinjuewang.html" data-keywords="龍｜秦绝王">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜秦绝王</h3>
@@ -625,8 +631,8 @@ footer p{
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
             </div>
         </div>
-        <!--团员24-->
-        <div class="member-card" data-keywords="龍｜汉嘉">
+        <!--团员24 龍｜汉嘉-->
+        <div class="member-card" data-href="hanjia.html" data-keywords="龍｜汉嘉">
             <div class="member-head"></div>
             <div class="member-info">
                 <h3 class="member-name">龍｜汉嘉</h3>
@@ -634,11 +640,50 @@ footer p{
                 </div>
                 <p class="member-desc">口头禅</p>
                 <p class="exp-text"><strong>个人介绍：</strong>。</p>
+            </div>
+        </div>
+        <!--团员25 龍｜尛尛-->
+        <div class="member-card" data-href="hanjia.html" data-keywords="龍｜尛尛">
+            <div class="member-head"></div>
+            <div class="member-info">
+                <h3 class="member-name">龍｜尛尛</h3>
+                <div class="tag-group">
+                </div>
+                <p class="member-desc">口头禅</p>
+                <p class="exp-text"><strong>个人介绍：</strong>。</p>
+             </div>
+        </div>      
+        <!--团员26 龍｜余生-->
+        <div class="member-card" data-href="hanjia.html" data-keywords=" 龍｜余生">
+            <div class="member-head"></div>
+            <div class="member-info">
+                <h3 class="member-name"> 龍｜余生</h3>
+                <div class="tag-group">
+                </div>
+                <p class="member-desc">口头禅</p>
+                <p class="exp-text"><strong>个人介绍：</strong>。</p>
+             </div>
+        </div>
+        <!--团员27 龍｜乱世-->
+        <div class="member-card" data-href="hanjia.html" data-keywords=" 龍｜乱世">
+            <div class="member-head"></div>
+            <div class="member-info">
+                <h3 class="member-name"> 龍｜乱世</h3>
+                <div class="tag-group">
+                </div>
+                <p class="member-desc">口头禅</p>
+                <p class="exp-text"><strong>个人介绍：</strong>。</p>
+            </div>
+        </div>
     </div>
 
-    <div class="exp-block">
-        </ul>
-    </div>
+    <div class="exp-block" id="experience">
+        <h3>龍团实战经验板块</h3>
+        <ul>
+            <li>赛季开荒最优武将搭配，低氪平民稳定上分阵容</li>
+            <li>同盟团战调度、驻守、包抄战术思路</li>
+            <li>全武将克制关系解析，规避劣势对战</li>
+            <li>韬略、兵种、装备搭配细节教学</li>
         </ul>
     </div>
 </section>
@@ -646,19 +691,20 @@ footer p{
 <!--底部交流区页脚-->
 <footer id="contact">
     <div class="container">
-        <p>🐉 三国：谋定天下 · 龍团 团员介绍网站站</p> 
-        <p>想加入龍团交流游戏心得？联系龍｜三谋阿雨（s19329770178）</p>
+        <p>🐉 三国：谋定天下 · 龍团 团员介绍网站</p> 
+        <p>想加入龍团交流游戏心得？联系：龍｜三谋阿雨（s19329770178）</p>
         <p>©2026 龍团 仅游戏交流使用，非官方网站</p>
     </div>
 </footer>
 
-<!--搜索筛选JS脚本-->
+<!--搜索+卡片点击跳转JS（整张卡片点击新窗口打开）-->
 <script>
 const searchInput = document.getElementById('searchInput');
 const memberCards = document.querySelectorAll('.member-card');
 const noTip = document.getElementById('noTip');
 const memberWrap = document.getElementById('memberWrap');
 
+// 搜索筛选逻辑
 searchInput.addEventListener('input',function(){
     let key = this.value.trim().toLowerCase();
     let matchCount = 0;
@@ -678,6 +724,14 @@ searchInput.addEventListener('input',function(){
         noTip.style.display = 'none';
         memberWrap.style.display = 'grid';
     }
+})
+
+// 卡片点击跳转新标签
+memberCards.forEach(card=>{
+    let linkUrl = card.dataset.href;
+    card.addEventListener('click',()=>{
+        window.open(linkUrl,'_blank');
+    })
 })
 </script>
 </body>
